@@ -49,6 +49,9 @@ from history_sources import (
 )
 
 
+__version__ = "1.0.0"
+
+
 DEFAULT_STARTER_PREFERENCES = (
     "默认使用中文回答。",
     "先给结论，再给必要依据和操作步骤。",
@@ -301,6 +304,9 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="python -m prompt_workflow",
         description="为新人准备的个人 Prompt 工作流。先运行 setup，再选择一个阶段。",
     )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {__version__}"
+    )
     commands = parser.add_subparsers(dest="command")
 
     setup = commands.add_parser("setup", help="创建易编辑的个人偏好文件")
@@ -451,6 +457,7 @@ def _write_text(target: Path, text: str) -> Path:
 
 
 __all__ = [
+    "__version__",
     "DEFAULT_POLICY",
     "DEFAULT_PROFILE",
     "DEFAULT_STARTER_PREFERENCES",

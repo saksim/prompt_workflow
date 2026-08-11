@@ -58,6 +58,17 @@ ROLLOUT_ROWS = (
 )
 
 
+class ReleaseVersionTests(unittest.TestCase):
+    def test_product_version_and_cli_are_consistent(self) -> None:
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaises(SystemExit) as raised:
+            prompts.main(["--version"])
+
+        self.assertEqual(prompts.__version__, "1.0.0")
+        self.assertEqual(raised.exception.code, 0)
+        self.assertEqual(output.getvalue().strip(), "python -m prompt_workflow 1.0.0")
+
+
 class PersonalizationTests(unittest.TestCase):
     def test_plain_text_preferences_are_applied_without_mutating_default(self) -> None:
         with TemporaryDirectory() as directory:

@@ -68,8 +68,15 @@ flowchart LR
 
 当本机可稳定启动 App Server，或项目成为需要认证的多用户产品时，新增 `HistorySource` 适配实现并保持 `HistoryRecord` 边界不变。只有出现多个真实后端后才抽象注册器，不提前建立插件框架。
 
+## 版本策略
+
+- 产品版本遵循 Semantic Versioning，唯一代码来源是 `prompt_workflow.__version__`。
+- Git 标签使用小写 `vMAJOR.MINOR.PATCH`，并指向通过发布门禁的 `main` 提交。
+- `TEMPLATE_VERSION` 独立表示 Prompt/画像协议版本，不随产品版本机械递增。
+
 ## 变更历史
 
-- 2026-08-11 / v2.0.0：建立三阶段 Prompt、证据化画像与版本门。
+- 2026-08-11 / 模板协议 2.0.0：建立三阶段 Prompt、证据化画像与版本门。
 - 2026-08-11 / UX facade：默认体验收敛为一个对象、三个动词。
 - 2026-08-11 / onboarding：增加明文个人偏好、新人 CLI、显式 Codex 历史导入与隐私边界。
+- 2026-08-11 / 产品 v1.0.0：首次稳定发布，建立 SemVer、发布门禁与可审计 Release Notes。

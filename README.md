@@ -2,6 +2,8 @@
 
 这个项目不替你回答问题。它负责为 Codex 生成三种质量稳定的 Prompt：
 
+当前正式版本：`v1.0.0`。完整变更见 [Release Notes](RELEASE_NOTES.md)。
+
 1. `decompose`：把任何问题拆成完整任务。
 2. `optimize`：为拆出的一个任务单元寻找当前条件下的最优方案。
 3. `implement`：把最优方案变成可执行的 Python 施工 Prompt。
