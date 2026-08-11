@@ -1,0 +1,9 @@
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+
+# Per-user data: never commit private preferences or conversation exports.
+my_preferences.txt
+my_profile.json
+history_records.jsonl
+history_extraction_prompts.md
